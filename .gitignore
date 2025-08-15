@@ -1,0 +1,7 @@
+chroma_db
+cache
+mlruns
+clustering_analysis_report_20250814_021507.xlsx
+complete_analysis_results
+*.csv
+test.py

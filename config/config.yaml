@@ -1,0 +1,110 @@
+# AWS Configuration
+aws:
+  region: us-east-1
+  bedrock:
+    model_id: arn:aws:bedrock
+    embedding_model_id: arn:aws:bedrock for amazon.titan-embed-text-v2:0
+    max_tokens: 256
+    temperature: 0.5
+  rate_limiting:
+    enabled: true
+    binary_classification_delay: 10  # seconds between binary classification calls
+    embedding_delay: 0.05  # seconds between embedding calls
+    cluster_classification_delay: 10  # seconds between cluster classification calls
+    max_workers: 4  # parallel workers for cluster classification
+
+# Binary Classification Optimization
+optimization:
+  binary_classification:
+    # Batch Processing with Few-Shot Learning
+    batch_processing:
+      enabled: true
+      batch_size: 10  # Number of texts to classify in a single API call
+      max_batch_tokens: 4000  # Maximum tokens per batch request
+    
+    # Intelligent Caching System
+    caching:
+      enabled: true
+      cache_dir: "cache"
+      text_hash_cache: true  # Cache based on text hash
+      similarity_cache: true  # Cache based on text similarity
+      pattern_cache: true  # Cache based on pattern matching
+      similarity_threshold: 0.85  # Similarity threshold for cache hits
+      max_cache_size: 10000  # Maximum number of cached entries
+    
+    # Incremental Processing
+    incremental:
+      enabled: true
+      checkpoint_interval: 100  # Save progress every N classifications
+      resume_from_checkpoint: true  # Resume from last checkpoint if available
+    
+    # Optimized Prompt Engineering
+    prompt_engineering:
+      enabled: true
+      few_shot_examples: 3  # Number of few-shot examples to include
+      use_expert_role: true  # Use expert role in prompts
+      optimized_instructions: true  # Use optimized instruction format
+
+# UMAP Configuration
+umap:
+  n_neighbors: 5
+  n_components: 2
+  min_dist: 0.01
+  metric: cosine
+  random_state: 42
+
+# HDBSCAN Configuration
+hdbscan:
+  min_cluster_size: 3
+  min_samples: 2
+  cluster_selection_epsilon: 0.1
+  alpha: 1.0
+
+# Optuna Configuration
+optuna:
+  n_trials: 50
+  timeout: 3600  # 1 hour
+  study_name: "complaint_clustering_optimization"
+  storage: "sqlite:///mlflow.db"
+
+# MLflow Configuration
+mlflow:
+  tracking_uri: "sqlite:///mlflow.db"
+  experiment_name: "complaint_analysis"
+  model_name: "complaint_clustering_model"
+
+# RAG Configuration
+rag:
+  chunk_size: 1000
+  chunk_overlap: 200
+  similarity_threshold: 0.7
+  max_results: 10
+
+
+# System Configuration
+system:
+  max_file_size: 100MB
+  supported_formats: ["csv"]
+  batch_size: 1000
+  max_workers: 4
+  log_level: "INFO"
+  data_dir: "data"
+  models_dir: "models"
+  logs_dir: "logs"
+
+# API Configuration
+api:
+  host: "127.0.0.1"
+  port: 8003
+  debug: false
+  cors_origins: ["http://localhost:3000", "http://localhost:8501"]
+
+# Frontend Configuration
+frontend:
+  flask:
+    host: "0.0.0.0"
+    port: 5000
+    debug: false
+  streamlit:
+    port: 8501
+    theme: "light"
